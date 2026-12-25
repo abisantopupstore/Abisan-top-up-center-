@@ -1,137 +1,176 @@
 
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abisan Top Up Store</title>
+<title>Abisan Top Up Center</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#080b16;color:white}
-header{background:#11172a;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29304a}
-.logo{font-size:22px;font-weight:bold;color:#a78bfa}
-header a{color:white;text-decoration:none;background:#7545ee;padding:10px 16px;border-radius:8px}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#17113b,#101c38,#080b16)}
-.hero h1{font-size:34px;margin-bottom:15px}
+body{background:#080d19;color:white;font-family:Arial,sans-serif}
+header{background:#101a2d;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:10;border-bottom:1px solid #293752}
+.logo{font-size:18px;font-weight:900;color:#a78bfa}
+nav a{color:white;text-decoration:none;font-size:12px;margin:0 5px}
+.btn{background:#7848ed;color:white;border:0;padding:11px 15px;border-radius:8px;font-weight:bold}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(130deg,#192b4e,#25134e,#080d19)}
+.tag{background:#30245c;color:#d4c5ff;padding:9px 15px;border-radius:30px;font-size:12px}
+.hero h1{font-size:34px;margin:25px 0 15px;line-height:1.3}
 .hero h1 span{color:#a78bfa}
-.hero p{color:#c2c8db;line-height:1.7}
-.btn{display:inline-block;margin-top:22px;background:#7545ee;color:white;padding:13px 25px;border-radius:9px;text-decoration:none;font-weight:bold}
-.section{padding:35px 5%}
-.section h2{text-align:center;margin-bottom:25px;font-size:25px}
-.section h2 span{color:#a78bfa}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.game{background:#151c30;border:1px solid #29334d;border-radius:13px;overflow:hidden;text-align:center;padding-bottom:18px}
-.game img{width:100%;height:130px;object-fit:cover}
-.game h3{margin:14px 5px}
-.game p{color:#aeb8d0;font-size:13px}
-.game button{background:#7545ee;color:white;border:0;padding:10px 18px;border-radius:7px;margin-top:12px}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.product{background:#151c30;border:1px solid #303954;border-radius:10px;padding:18px 10px;text-align:center}
-.product h3{color:#c4b5fd;margin-bottom:9px}
-.product p{color:#b9c2d5;font-size:14px}
-.product button{background:#7545ee;color:white;border:0;padding:9px 15px;border-radius:7px;margin-top:12px}
-.payment{background:#151c30;padding:22px;border-radius:12px;text-align:center;line-height:2;color:#d4d9e8}
-form{background:#151c30;padding:20px;border-radius:12px}
-input,select{width:100%;padding:13px;margin:8px 0;background:#080e20;border:1px solid #39435d;color:white;border-radius:8px}
-form button{width:100%;padding:14px;background:#7545ee;color:white;border:0;border-radius:8px;font-size:16px;margin-top:10px}
-footer{text-align:center;padding:25px;background:#11172a;color:#aeb8d0;font-size:13px}
-@media(min-width:700px){.games,.products{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:48px}}
+.hero p{color:#c1cbe0;line-height:1.8}
+.search{display:flex;max-width:450px;margin:25px auto 0;gap:8px}
+input,select{background:#091323;color:white;border:1px solid #394b69;padding:14px;border-radius:8px;width:100%;min-width:0}
+.search button{background:#7848ed;color:white;border:0;padding:12px;border-radius:8px}
+.section{padding:38px 5%}
+.heading{font-size:23px;margin-bottom:22px}
+.heading span{color:#a78bfa}
+.games,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.game,.product,.feature,.pay{background:#142139;border:1px solid #30415e;border-radius:13px;overflow:hidden}
+.game{text-align:center;padding-bottom:15px}
+.game img{width:100%;height:125px;object-fit:cover}
+.game h3{margin:12px 4px 5px}
+.game p,.product p{color:#aebbd1;font-size:13px}
+.product{text-align:center;padding:17px 9px}
+.diamond{font-size:32px;margin-bottom:9px}
+.product h3{font-size:15px;margin-bottom:9px}
+.product button{background:#7848ed;color:white;border:0;padding:10px;width:100%;border-radius:7px;margin-top:12px;font-weight:bold}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feature{padding:17px}
+.feature b{display:block;margin:10px 0}
+.feature p{font-size:12px;color:#aebbd1;line-height:1.6}
+.orderbox{max-width:550px;margin:auto;background:#142139;padding:20px;border-radius:13px;border:1px solid #30415e}
+.orderbox input,.orderbox select{margin:7px 0}
+.orderbox button{width:100%;margin-top:12px;padding:14px;background:#7848ed;color:white;border:0;border-radius:8px;font-weight:bold}
+.payment{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay{text-align:center;padding:20px}
+.pay p{font-size:12px;color:#b4bfd3;margin-top:8px}
+footer{text-align:center;background:#101a2d;padding:27px 12px;color:#aebbd1;font-size:13px;line-height:2}
+footer b{font-size:19px;color:#a78bfa}
+@media(min-width:700px){
+.hero h1{font-size:48px}
+.games{grid-template-columns:repeat(4,1fr)}
+.products{grid-template-columns:repeat(4,1fr)}
+.features{grid-template-columns:repeat(4,1fr)}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">🎮 ABISAN TOP UP</div>
-<a href="#order">Order Now</a>
+<div class="logo">🎮 ABISAN TOP UP CENTER</div>
+<nav>
+<a href="#games">Games</a>
+<a href="#products">Top Up</a>
+<a href="#order">Order</a>
+</nav>
+<button class="btn" onclick="document.getElementById('order').scrollIntoView()">Order</button>
 </header>
 
 <section class="hero">
-<h1>Welcome To <span>Abisan Top Up Store</span></h1>
-<p>Your Trusted Gaming Top Up Store<br>
-Fast Service | Easy Payment | Best Support</p>
-<a href="#games" class="btn">Explore Games</a>
+<span class="tag">⚡ GAMING TOP UP STORE</span>
+<h1>Welcome To<br><span>Abisan Top Up Center</span></h1>
+<p>Fast Service • Easy Payment • Best Support</p>
+<div class="search">
+<input id="search" placeholder="Search your game..." oninput="searchGames()">
+<button onclick="searchGames()">Search</button>
+</div>
 </section>
 
 <section class="section" id="games">
-<h2>Our <span>Games</span></h2>
+<h2 class="heading">🎮 Popular <span>Games</span></h2>
 <div class="games">
-<div class="game">
-<img src="https://placehold.co/400x250/202b50/ffffff?text=Free+Fire" alt="Free Fire">
-<h3>Free Fire</h3>
-<p>Diamonds Top Up</p>
-<button onclick="choose('Free Fire')">Top Up Now</button>
+<div class="game" data-name="free fire">
+<img src="https://placehold.co/400x220/202c50/ffffff?text=FREE+FIRE" alt="Free Fire">
+<h3>Free Fire</h3><p>Diamonds Top Up</p>
 </div>
-<div class="game">
-<img src="https://placehold.co/400x250/202b50/ffffff?text=PUBG+Mobile" alt="PUBG">
-<h3>PUBG Mobile</h3>
-<p>UC Top Up</p>
-<button onclick="choose('PUBG Mobile')">Top Up Now</button>
+<div class="game" data-name="pubg mobile">
+<img src="https://placehold.co/400x220/202c50/ffffff?text=PUBG+MOBILE" alt="PUBG">
+<h3>PUBG Mobile</h3><p>UC Top Up</p>
 </div>
-<div class="game">
-<img src="https://placehold.co/400x250/202b50/ffffff?text=Mobile+Legends" alt="Mobile Legends">
-<h3>Mobile Legends</h3>
-<p>Diamonds Top Up</p>
-<button onclick="choose('Mobile Legends')">Top Up Now</button>
+<div class="game" data-name="mobile legends">
+<img src="https://placehold.co/400x220/202c50/ffffff?text=MOBILE+LEGENDS" alt="Mobile Legends">
+<h3>Mobile Legends</h3><p>Diamonds Top Up</p>
 </div>
-<div class="game">
-<img src="https://placehold.co/400x250/202b50/ffffff?text=Other+Games" alt="Other Games">
-<h3>Other Games</h3>
-<p>More Games Coming Soon</p>
-<button onclick="choose('Other Games')">Select Game</button>
+<div class="game" data-name="other games">
+<img src="https://placehold.co/400x220/202c50/ffffff?text=MORE+GAMES" alt="More Games">
+<h3>More Games</h3><p>Coming Soon</p>
 </div>
+</div>
+</section>
+
+<section class="section" id="products">
+<h2 class="heading">💎 Free Fire <span>Diamonds</span></h2>
+<div class="products">
+<div class="product"><div class="diamond">💎</div><h3>100 Diamonds</h3><p>Price: Update Soon</p><button onclick="selectPackage('100 Diamonds')">Select</button></div>
+<div class="product"><div class="diamond">💎</div><h3>310 Diamonds</h3><p>Price: Update Soon</p><button onclick="selectPackage('310 Diamonds')">Select</button></div>
+<div class="product"><div class="diamond">💎</div><h3>520 Diamonds</h3><p>Price: Update Soon</p><button onclick="selectPackage('520 Diamonds')">Select</button></div>
+<div class="product"><div class="diamond">💎</div><h3>1060 Diamonds</h3><p>Price: Update Soon</p><button onclick="selectPackage('1060 Diamonds')">Select</button></div>
 </div>
 </section>
 
 <section class="section">
-<h2>Popular <span>Packages</span></h2>
-<div class="products">
-<div class="product"><h3>💎 100 Diamonds</h3><p>Price: Add Price</p><button onclick="choose('100 Diamonds')">Buy Now</button></div>
-<div class="product"><h3>💎 310 Diamonds</h3><p>Price: Add Price</p><button onclick="choose('310 Diamonds')">Buy Now</button></div>
-<div class="product"><h3>💎 520 Diamonds</h3><p>Price: Add Price</p><button onclick="choose('520 Diamonds')">Buy Now</button></div>
-<div class="product"><h3>💎 1060 Diamonds</h3><p>Price: Add Price</p><button onclick="choose('1060 Diamonds')">Buy Now</button></div>
+<h2 class="heading">⭐ Why Choose <span>Us?</span></h2>
+<div class="features">
+<div class="feature">⚡<b>Fast Service</b><p>Quick order processing after confirmation.</p></div>
+<div class="feature">🔒<b>Secure Order</b><p>Clear order details and confirmation.</p></div>
+<div class="feature">💳<b>Easy Payment</b><p>Convenient payment options.</p></div>
+<div class="feature">🎧<b>Customer Support</b><p>Support information coming soon.</p></div>
 </div>
 </section>
 
 <section class="section" id="order">
-<h2>Place Your <span>Order</span></h2>
-<form onsubmit="sendOrder(event)">
-<input id="game" placeholder="Game Name" required>
-<input id="package" placeholder="Package Name" required>
-<input id="uid" placeholder="Game UID / Player ID" required>
-<input id="contact" placeholder="Your Contact Number" required>
-<select id="payment" required>
+<h2 class="heading">📦 Place Your <span>Order</span></h2>
+<div class="orderbox">
+<form onsubmit="submitOrder(event)">
+<input id="gameName" placeholder="Game Name" required>
+<input id="packageName" placeholder="Package Name" required>
+<input id="playerId" placeholder="Game UID / Player ID" required>
+<input id="phone" type="tel" placeholder="Contact Number" required>
+<select id="paymentMethod" required>
 <option value="">Select Payment Method</option>
 <option>eSewa</option>
 <option>Khalti</option>
 </select>
-<button type="submit">Submit Order</button>
+<button type="submit">Review Order</button>
 </form>
+<p id="result" style="margin-top:15px;color:#c4b5fd;line-height:1.7"></p>
+</div>
 </section>
 
 <section class="section">
-<h2>Payment <span>Methods</span></h2>
+<h2 class="heading">💳 Payment <span>Methods</span></h2>
 <div class="payment">
-🟢 eSewa Payment<br>
-🟣 Khalti Payment<br>
-<br>
-<small>Payment details will be provided by the store.</small>
+<div class="pay"><h3>🟢 eSewa</h3><p>Payment details coming soon.</p></div>
+<div class="pay"><h3>🟣 Khalti</h3><p>Payment details coming soon.</p></div>
 </div>
 </section>
 
 <footer>
-<h3>🎮 Abisan Top Up Store</h3>
-<p>Thank You For Visiting Our Store!</p>
-<p>© 2026 Abisan Top Up Store. All Rights Reserved.</p>
+<b>🎮 ABISAN TOP UP CENTER</b>
+<p>Your Gaming Top Up Destination</p>
+<p>© 2026 Abisan Top Up Center. All Rights Reserved.</p>
 </footer>
 
 <script>
-function choose(item){
-document.getElementById('package').value=item;
+function selectPackage(name){
+document.getElementById('gameName').value='Free Fire';
+document.getElementById('packageName').value=name;
 document.getElementById('order').scrollIntoView({behavior:'smooth'});
 }
-function sendOrder(e){
+function searchGames(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.game').forEach(g=>{
+g.style.display=g.dataset.name.includes(q)?'block':'none';
+});
+}
+function submitOrder(e){
 e.preventDefault();
-alert('Order form is ready. WhatsApp ordering will be activated after adding your store contact number.');
+let details='Game: '+document.getElementById('gameName').value+
+' | Package: '+document.getElementById('packageName').value+
+' | UID: '+document.getElementById('playerId').value+
+' | Phone: '+document.getElementById('phone').value+
+' | Payment: '+document.getElementById('paymentMethod').value;
+document.getElementById('result').textContent=details+
+' — Preview only. Order has not been sent or paid.';
 }
 </script>
 </body>
